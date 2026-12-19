@@ -10,19 +10,19 @@ One sheet covers the whole estimate. Drywall and all-inclusive prices are never 
 
 | Tier | Drywall only | All-inclusive |
 | --- | ---: | ---: |
-| Base (once, when there is at least one patch) | $746.00 | $1,040.00 |
-| Under 10 SF | $97.00 each | $146.00 each |
-| 10–30 SF | $136.00 each | $202.00 each |
-| 30–50 SF | $190.00 each | $279.00 each |
-| 50–100 SF | $266.00 each | $385.00 each |
+| Base (once, when there is at least one patch) | $895.00 | $1,248.00 |
+| Under 10 SF | $116.00 each | $175.00 each |
+| 10–30 SF | $163.00 each | $242.00 each |
+| 30–50 SF | $228.00 each | $335.00 each |
+| 50–100 SF | $319.00 each | $462.00 each |
 | Over 100 SF | Custom $ and SF, per patch | Custom $ and SF, per patch |
 
 There is no inspect lock. The dollar total always calculates (`inspect: false`), including while an Over 100 row is still missing SF or a custom dollar amount. That incomplete row adds a soft note so the tech can finish it; it does not block the total.
 
 Manual add-ons use the same rates on either sheet. Type the square feet; they are not derived from the tier counters:
 
-- Skim & retexture: $7.80 / SF
-- Paint: $3.16 / SF
+- Skim & retexture: $9.36 / SF
+- Paint: $3.79 / SF
 
 ## What the phone does
 

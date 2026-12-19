@@ -4,7 +4,7 @@ One permanent HTTPS URL. Any tech opens it and uses **Add to Home Screen**.
 No per-device install beyond the PWA. JobNimbus API key stays **server-side only**
 (never in the PWA / browser).
 
-The phone UI is the counter app: **Drywall only** or **All-inclusive** (never blended), with steppers for Under 10, 10–30, 30–50, 50–100, and Over 100. There is no inspect lock. The dollar total always works. Over 100 asks for SF and a custom dollar amount per patch, and a soft note appears if those fields are still empty. Skim is typed SF at $7.80 and paint is typed SF at $3.16.
+The phone UI is the counter app: **Drywall only** or **All-inclusive** (never blended), with steppers for Under 10, 10–30, 30–50, 50–100, and Over 100. There is no inspect lock. The dollar total always works. Over 100 asks for SF and a custom dollar amount per patch, and a soft note appears if those fields are still empty. Skim is typed SF at $9.36 and paint is typed SF at $3.79.
 
 ## Render (free Web Service)
 
@@ -34,9 +34,9 @@ The phone UI is the counter app: **Drywall only** or **All-inclusive** (never bl
 ## What the crew does
 
 1. Search the job (POR-STR or POR-MIT) at the top and pick it. Search waits about 300ms and runs again when the field is focused.
-2. Choose Drywall only (base $746) or All-inclusive (base $1,040). The other sheet’s rates do not stay on the quote.
+2. Choose Drywall only (base $895) or All-inclusive (base $1,248). The other sheet’s rates do not stay on the quote.
 3. Count patches in each tier. Over 100 SF needs SF and a custom $ on that row. The total still shows if a custom field is blank.
-4. Type skim SF ($7.80) and paint SF ($3.16) when they apply.
+4. Type skim SF ($9.36) and paint SF ($3.79) when they apply.
 5. Download PDF, or Send to JobNimbus and confirm. The job name is on the PDF and in the file name. Send attaches the file to the existing job and does not create one.
 
 ## Docker (optional)
