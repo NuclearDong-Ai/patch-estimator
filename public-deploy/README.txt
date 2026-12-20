@@ -9,7 +9,7 @@ price-sheet SF tiers (Under 10, 10–30, 30–50, 50–100, Over 100). Each coun
 many individual patches priced each at the sheet rate + base once per job.
 Over 100 SF: enter SF + custom $ per patch (no Inspect lock). Sheets never blend.
 Paint add-on only on drywall sheet; skim on both.
-Skim & retexture and Paint use independent typed SF fields ($7.80/SF and $3.16/SF).
+Skim & retexture and Paint use independent typed SF fields ($9.36/SF and $3.79/SF).
 Suggested patch SF from tier midpoints can fill both. All-inclusive: skim always; paint SF is optional extra.
 
 PDF: tap Download PDF for a .pdf (Patch-Estimate-YYYY-MM-DD.pdf) to attach in JobNimbus.

@@ -1,4 +1,4 @@
-const CACHE = "patch-estimator-v13";
+const CACHE = "patch-estimator-v14";
 const ASSETS = [
   "./",
   "./index.html",

@@ -23,28 +23,28 @@
   const PRICING = {
     drywall: {
       label: "Drywall only",
-      base: 746,
+      base: 895,
       tiers: {
-        under10: { price: 97, label: "Under 10 SF" },
-        t10_30: { price: 136, label: "10 SF – 30 SF" },
-        t30_50: { price: 190, label: "30 SF – 50 SF" },
-        t50_100: { price: 266, label: "50 SF – 100 SF" },
+        under10: { price: 116, label: "Under 10 SF" },
+        t10_30: { price: 163, label: "10 SF – 30 SF" },
+        t30_50: { price: 228, label: "30 SF – 50 SF" },
+        t50_100: { price: 319, label: "50 SF – 100 SF" },
       },
-      skim: 7.8,
-      paint: 3.16,
+      skim: 9.36,
+      paint: 3.79,
       showPaint: true,
     },
     inclusive: {
       label: "All-inclusive",
-      base: 1040,
+      base: 1248,
       tiers: {
-        under10: { price: 146, label: "Under 10 SF" },
-        t10_30: { price: 202, label: "10 SF – 30 SF" },
-        t30_50: { price: 279, label: "30 SF – 50 SF" },
-        t50_100: { price: 385, label: "50 SF – 100 SF" },
+        under10: { price: 175, label: "Under 10 SF" },
+        t10_30: { price: 242, label: "10 SF – 30 SF" },
+        t30_50: { price: 335, label: "30 SF – 50 SF" },
+        t50_100: { price: 462, label: "50 SF – 100 SF" },
       },
-      skim: 7.8,
-      paint: 3.16,
+      skim: 9.36,
+      paint: 3.79,
       showPaint: false,
     },
   };
@@ -336,10 +336,10 @@
     const paintLabel = $("paint-sf-label");
     if (sheet.showPaint) {
       paintNote.classList.add("hidden");
-      paintLabel.innerHTML = 'Paint — SF <small class="rate-tag">$3.16 / SF</small>';
+      paintLabel.innerHTML = 'Paint — SF <small class="rate-tag">' + formatMoney(sheet.paint) + " / SF</small>";
     } else {
       paintNote.classList.remove("hidden");
-      paintLabel.innerHTML = 'Extra paint — SF <small class="rate-tag">$3.16 / SF</small>';
+      paintLabel.innerHTML = 'Extra paint — SF <small class="rate-tag">' + formatMoney(sheet.paint) + " / SF</small>";
     }
     updatePriceHints();
   }
@@ -508,7 +508,7 @@
       skimRow.classList.remove("hidden");
       $("line-skim").textContent = formatMoney(result.skimCost);
       $("line-skim-label").textContent =
-        "Skim & retexture (" + formatSF(result.skimSf) + " SF × $7.80)";
+        "Skim & retexture (" + formatSF(result.skimSf) + " SF × " + formatMoney(PRICING[state.sheet].skim) + ")";
     } else {
       skimRow.classList.add("hidden");
     }
@@ -517,7 +517,7 @@
       $("line-paint").textContent = formatMoney(result.paintCost);
       $("line-paint-label").textContent =
         (PRICING[state.sheet].showPaint ? "Paint (" : "Extra paint (") +
-        formatSF(result.paintSf) + " SF × $3.16)";
+        formatSF(result.paintSf) + " SF × " + formatMoney(PRICING[state.sheet].paint) + ")";
     } else {
       paintRow.classList.add("hidden");
     }
@@ -914,7 +914,7 @@
     });
     if (result.skimOn) {
       row(
-        "Skim & retexture (" + formatSF(result.skimSf) + " SF × $7.80)",
+        "Skim & retexture (" + formatSF(result.skimSf) + " SF × " + formatMoney(PRICING[state.sheet].skim) + ")",
         formatMoney(result.skimCost),
         { size: 10 }
       );
@@ -923,7 +923,7 @@
       row(
         (PRICING[state.sheet].showPaint ? "Paint (" : "Extra paint (") +
           formatSF(result.paintSf) +
-          " SF × $3.16)",
+          " SF × " + formatMoney(PRICING[state.sheet].paint) + ")",
         formatMoney(result.paintCost),
         { size: 10 }
       );
