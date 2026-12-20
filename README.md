@@ -13,8 +13,8 @@ One sheet covers the whole estimate. Drywall and all-inclusive prices are never 
 | Base (once, when there is at least one patch) | $895.00 | $1,248.00 |
 | Under 10 SF | $116.00 each | $175.00 each |
 | 10–30 SF | $163.00 each | $242.00 each |
-| 30–50 SF | $228.00 each | $335.00 each |
-| 50–100 SF | $319.00 each | $462.00 each |
+| 30–50 SF | $300.00 each | $400.00 each |
+| 50–100 SF | $650.00 each | $800.00 each |
 | Over 100 SF | Custom $ and SF, per patch | Custom $ and SF, per patch |
 
 There is no inspect lock. The dollar total always calculates (`inspect: false`), including while an Over 100 row is still missing SF or a custom dollar amount. That incomplete row adds a soft note so the tech can finish it; it does not block the total.

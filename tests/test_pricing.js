@@ -51,12 +51,12 @@ assert.deepStrictEqual(
   [
     [drywallSheet.tiers.under10.label, 2, 116, 232],
     [drywallSheet.tiers.t10_30.label, 1, 163, 163],
-    [drywallSheet.tiers.t30_50.label, 1, 228, 228],
-    [drywallSheet.tiers.t50_100.label, 1, 319, 319],
+    [drywallSheet.tiers.t30_50.label, 1, 300, 300],
+    [drywallSheet.tiers.t50_100.label, 1, 650, 650],
     ["Over 100 SF (custom)", 1, 500, 500],
   ]
 );
-assert.strictEqual(drywall.total, money(895 + 232 + 163 + 228 + 319 + 500 + 93.6 + 18.95));
+assert.strictEqual(drywall.total, money(895 + 232 + 163 + 300 + 650 + 500 + 93.6 + 18.95));
 
 const allin = PE.calculate({
   sheet: "inclusive",
@@ -70,13 +70,13 @@ assert.strictEqual(allin.inspect, false);
 assert.strictEqual(allin.base, 1248);
 assert.deepStrictEqual(
   JSON.parse(JSON.stringify(allin.tierLines.map((line) => line.unitPrice))),
-  [175, 242, 335, 462]
+  [175, 242, 400, 800]
 );
-assert.ok(!allin.tierLines.some((line) => [116, 163, 228, 319].includes(line.unitPrice)));
-assert.ok(!allin.tierLines.some((line) => [97, 136, 190, 266, 146, 202, 279, 385].includes(line.unitPrice)));
+assert.ok(!allin.tierLines.some((line) => [116, 163, 300, 650].includes(line.unitPrice)));
+assert.ok(!allin.tierLines.some((line) => [97, 136, 190, 266, 146, 202, 279, 385, 228, 319, 335, 462].includes(line.unitPrice)));
 assert.strictEqual(allin.skimCost, 93.6);
 assert.strictEqual(allin.paintCost, money(5 * 3.79));
-assert.strictEqual(allin.total, money(1248 + 175 + 242 + 335 + 462 + 93.6 + 18.95));
+assert.strictEqual(allin.total, money(1248 + 175 + 242 + 400 + 800 + 93.6 + 18.95));
 
 const drywallOnly = PE.calculate({
   sheet: "drywall",
@@ -88,20 +88,20 @@ const drywallOnly = PE.calculate({
 });
 assert.deepStrictEqual(
   JSON.parse(JSON.stringify(drywallOnly.tierLines.map((line) => line.unitPrice))),
-  [116, 163, 228, 319]
+  [116, 163, 300, 650]
 );
-assert.ok(!drywallOnly.tierLines.some((line) => [175, 242, 335, 462].includes(line.unitPrice)));
+assert.ok(!drywallOnly.tierLines.some((line) => [175, 242, 400, 800].includes(line.unitPrice)));
 assert.strictEqual(drywallOnly.base, 895);
-assert.strictEqual(drywallOnly.total, money(895 + 116 + 163 + 228 + 319));
+assert.strictEqual(drywallOnly.total, money(895 + 116 + 163 + 300 + 650));
 
 const edges = [
   [9.99, "under10", 116],
   [10, "t10_30", 163],
   [30, "t10_30", 163],
-  [30.01, "t30_50", 228],
-  [50, "t30_50", 228],
-  [50.01, "t50_100", 319],
-  [100, "t50_100", 319],
+  [30.01, "t30_50", 300],
+  [50, "t30_50", 300],
+  [50.01, "t50_100", 650],
+  [100, "t50_100", 650],
 ];
 edges.forEach(([sf, key, price]) => {
   const tier = PE.getTier("drywall", sf);
@@ -115,10 +115,10 @@ const inclusiveEdges = [
   [9.99, "under10", 175],
   [10, "t10_30", 242],
   [30, "t10_30", 242],
-  [30.01, "t30_50", 335],
-  [50, "t30_50", 335],
-  [50.01, "t50_100", 462],
-  [100, "t50_100", 462],
+  [30.01, "t30_50", 400],
+  [50, "t30_50", 400],
+  [50.01, "t50_100", 800],
+  [100, "t50_100", 800],
 ];
 inclusiveEdges.forEach(([sf, key, price]) => {
   const tier = PE.getTier("inclusive", sf);
@@ -166,12 +166,12 @@ assert.strictEqual(PE.PRICING.inclusive.skim, 9.36);
 assert.strictEqual(PE.PRICING.inclusive.paint, 3.79);
 assert.strictEqual(PE.PRICING.drywall.tiers.under10.price, 116);
 assert.strictEqual(PE.PRICING.drywall.tiers.t10_30.price, 163);
-assert.strictEqual(PE.PRICING.drywall.tiers.t30_50.price, 228);
-assert.strictEqual(PE.PRICING.drywall.tiers.t50_100.price, 319);
+assert.strictEqual(PE.PRICING.drywall.tiers.t30_50.price, 300);
+assert.strictEqual(PE.PRICING.drywall.tiers.t50_100.price, 650);
 assert.strictEqual(PE.PRICING.inclusive.tiers.under10.price, 175);
 assert.strictEqual(PE.PRICING.inclusive.tiers.t10_30.price, 242);
-assert.strictEqual(PE.PRICING.inclusive.tiers.t30_50.price, 335);
-assert.strictEqual(PE.PRICING.inclusive.tiers.t50_100.price, 462);
+assert.strictEqual(PE.PRICING.inclusive.tiers.t30_50.price, 400);
+assert.strictEqual(PE.PRICING.inclusive.tiers.t50_100.price, 800);
 assert.deepStrictEqual(JSON.parse(JSON.stringify(PE.TIER_KEYS)), ["under10", "t10_30", "t30_50", "t50_100", "over100"]);
 
 assert.ok(html.includes('data-sheet="drywall"'));
@@ -186,10 +186,10 @@ assert.ok(html.includes("$3.79 / SF"));
 assert.ok(html.includes("Base $895"));
 assert.ok(html.includes("$116 each"));
 assert.ok(html.includes("$163 each"));
-assert.ok(html.includes("$228 each"));
-assert.ok(html.includes("$319 each"));
-assert.ok(html.includes("app.js?v=14"));
-assert.ok(html.includes("styles.css?v=14"));
+assert.ok(html.includes("$300 each"));
+assert.ok(html.includes("$650 each"));
+assert.ok(html.includes("app.js?v=15"));
+assert.ok(html.includes("styles.css?v=15"));
 assert.ok(!/inspect-locked/i.test(html));
 assert.ok(!html.includes("No inspect lock"));
 
@@ -206,7 +206,8 @@ assert.ok(!app.includes("create job"));
 assert.ok(app.includes("formatMoney(PRICING[state.sheet].skim)"));
 assert.ok(app.includes("formatMoney(PRICING[state.sheet].paint)"));
 
-assert.ok(sw.includes('patch-estimator-v14'));
+assert.ok(sw.includes('patch-estimator-v15'));
+assert.ok(!sw.includes('patch-estimator-v14'));
 assert.ok(!sw.includes('patch-estimator-v13'));
 
 assert.ok(readme.includes("$895.00"));
@@ -252,6 +253,12 @@ const staleNeedles = [
   "$279.00",
   "$385.00",
   "$746.00",
+  "$228 each",
+  "$319 each",
+  "$228.00",
+  "$319.00",
+  "$335.00",
+  "$462.00",
 ];
 Object.entries(staleSources).forEach(([name, text]) => {
   staleNeedles.forEach((needle) => {
