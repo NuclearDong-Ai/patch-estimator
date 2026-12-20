@@ -27,8 +27,8 @@
       tiers: {
         under10: { price: 116, label: "Under 10 SF" },
         t10_30: { price: 163, label: "10 SF – 30 SF" },
-        t30_50: { price: 228, label: "30 SF – 50 SF" },
-        t50_100: { price: 319, label: "50 SF – 100 SF" },
+        t30_50: { price: 300, label: "30 SF – 50 SF" },
+        t50_100: { price: 650, label: "50 SF – 100 SF" },
       },
       skim: 9.36,
       paint: 3.79,
@@ -40,8 +40,8 @@
       tiers: {
         under10: { price: 175, label: "Under 10 SF" },
         t10_30: { price: 242, label: "10 SF – 30 SF" },
-        t30_50: { price: 335, label: "30 SF – 50 SF" },
-        t50_100: { price: 462, label: "50 SF – 100 SF" },
+        t30_50: { price: 400, label: "30 SF – 50 SF" },
+        t50_100: { price: 800, label: "50 SF – 100 SF" },
       },
       skim: 9.36,
       paint: 3.79,
